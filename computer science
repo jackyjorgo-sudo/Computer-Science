@@ -1,0 +1,236 @@
+void main(String[] args) {
+
+    // Array list for all the songs
+    ArrayList<String> Songs = new ArrayList<>();
+    Songs.add("Race My Mind");
+    Songs.add("Cowboy Hat");
+    Songs.add("Earrings");
+    Songs.add("High Fives");
+    Songs.add("I Came Thru");
+
+    // Array list for all the ratings
+    ArrayList<Integer> Ratings = new ArrayList<>();
+    Ratings.add(5);
+    Ratings.add(4);
+    Ratings.add(3);
+    Ratings.add(2);
+    Ratings.add(1);
+
+    ArrayList<String> Artists = new ArrayList<>();
+    Artists.add("Drake");
+    Artists.add("Jon Pardi");
+    Artists.add("Malcolm Todd");
+    Artists.add("Drake");
+    Artists.add("NBA Youngboy");
+
+    Scanner sc = new Scanner(System.in);
+    String answer;
+    while (true) {
+        System.out.println("Welcome to the Music Library Manager!");
+        System.out.println("1. Add A Song");
+        System.out.println("2. The average rating of the library");
+        System.out.println("3. Minimum and Maximum rated song");
+        System.out.println("4. The list of songs");
+        System.out.println("5. The Rating Distribution");
+        System.out.println("6. Search a song");
+        System.out.println("7. The top and bottom 20%");
+        System.out.println("8. Exit the program");
+        System.out.print("Enter your choice (1-8): ");
+        String choice = sc.nextLine();
+
+        if (choice.equals("1")) {
+            System.out.println("What is the name of your song?");
+            String song = sc.nextLine();
+            Songs.add(String.valueOf(Songs));
+        }
+        System.out.println(Songs.get(5));
+
+        System.out.println("What Would You Give This Song on a Scale From 1-5?");
+        int rating = Integer.parseInt(sc.nextLine());
+        Ratings.add(rating);
+
+        System.out.println(Ratings.get(5));
+
+        System.out.println("Who is the artist of Your Song");
+        String Artist = sc.nextLine();
+        Artists.add(Artist);
+        System.out.println(Artists.get(5));
+
+        System.out.println("Your song has been added");
+
+        System.out.println("Do You want to add another song?");
+        answer = sc.nextLine();
+
+        if (answer.equals("yes")) {
+            System.out.println("What is the name of your new song");
+            String newSong = sc.nextLine();
+            Songs.add(newSong);
+
+            System.out.println(Songs.get(6));
+
+            System.out.println("What Would You Give This Song on a Scale From 1-5?");
+            int songRating = Integer.parseInt(sc.nextLine());
+            Ratings.add(songRating);
+
+            System.out.println(Ratings.get(6));
+
+            System.out.println("Who is the artist of the song?");
+            String newArtist = sc.nextLine();
+            Artists.add(newArtist);
+            System.out.println(Artists.get(6));
+
+
+        }
+        if (choice.equals("2")) {
+            int total = 0;
+            for (Integer integer : Ratings) {
+                total += integer;
+            }
+            double average = (double) total / rating;
+            System.out.println("The average rating is " + average);
+
+
+        }
+        if (answer.equals(3)) ;
+        int minRating = Ratings.get(0);
+        int maxRating = Ratings.get(0);
+
+        int minimum = 0;
+        int maximum = 0;
+
+        int i;
+        for (i = 1; i < Ratings.size(); i++) ;
+
+        if (Ratings.get(i) < minimum) {
+            minimum = Ratings.get(i);
+            minimum = i;
+        }
+
+        if (Ratings.get(i) > maximum) {
+            maximum = Ratings.get(i);
+            maximum = i;
+        }
+
+        System.out.println("the Lowest Rated Song is " + Songs.get(minimum) + "," + "the rating is " + minRating + "The Artist is " + Artists.get(minimum));
+        System.out.println("the Highest Rated Song is " + Songs.get(maximum) + "," + "the rating is " + maxRating + "The Artist is " + Artists.get(maximum));
+
+
+        if (answer.equals(4)) {
+
+            for (String song : Songs) {
+                System.out.println(song);
+
+            }
+
+            for (Integer rate : Ratings) {
+                System.out.println(rate);
+            }
+
+            for (String artist : Artists) {
+                System.out.println(artist);
+
+            }
+            System.out.println("Do you want to remove a song?");
+            String message = sc.nextLine();
+
+            if (message.equals("yes")) {
+                System.out.println("Which song do you want to remove");
+                String remove = sc.nextLine();
+
+                while (Songs.contains(remove)) {
+                    Songs.remove(remove);
+                }
+                System.out.println("your song was removed");
+
+            }
+            if (answer.equals(5)) ;
+            int fiveStar = 0;
+            int fourStar = 0;
+            int threeStar = 0;
+            int twoStar = 0;
+            int oneStar = 0;
+            System.out.println("Hi Ms.Rastegar I do not know how to do this step I hope it is okay if i skip it. I tried to begin it and I think i did it correctly?!");
+
+            if (answer.equals(6)) ;
+            System.out.println("Enter you songs title or artist");
+            String search = sc.nextLine().toLowerCase();
+            int total = 0;
+
+            for (int theRating : Ratings) {
+                total += theRating;
+            }
+            double average = (double) total / Ratings.size();
+
+            boolean found = false;
+
+
+            for (int j = 0; j < Songs.size(); j++) {
+                if (Songs.get(j).toLowerCase().contains(search) ||
+                        Artists.get(j).toLowerCase().contains(search)) {
+                    found = true;
+
+                    System.out.println("Title: " + Songs.get(i));
+                    System.out.println("Artist: " + Artists.get(i));
+                    System.out.println("Rating: " + Ratings.get(i));
+
+                    if (Ratings.get(i) > average) {
+                        System.out.println("your song rating is above the library average");
+                    }
+                    if (Ratings.get(i) < average) {
+                        System.out.println("your song rating is below the library average");
+
+                }
+                    else {
+                        System.out.println("your song rating is equal to the library average");
+
+
+                    }
+
+            }
+
+        }
+
+
+           }
+        if (answer.equals(7));
+
+        int highest = Ratings.get(0);
+        int lowest = Ratings.get(0);
+
+        for (int l = 1; l < Ratings.size(); l++) {
+
+            if (Ratings.get(l) > highest) {
+                highest = Ratings.get(i);
+            }
+            if (Ratings.get(l) < lowest) {
+                lowest = Ratings.get(i);
+            }
+
+        }
+        System.out.println("The highest 20% of songs are: ");
+
+        for (int j = 0; i < Songs.size(); j++) {
+            if (Ratings.get(j) == highest) {
+
+                System.out.println("Title: " + Songs.get(i));
+                System.out.println("Artists " + Songs.get(i));
+                System.out.println("Rating: " + Songs.get(i));
+
+                System.out.println("The lowest 20% of songs are ");
+                for (int i1 = 0; i1 < Songs.size(); i1++);
+                if (Ratings.get(i) == lowest) {
+                    System.out.println("Title: " + Songs.get(i));
+                    System.out.println("Artists " + Songs.get(i));
+                    System.out.println("Rating: " + Songs.get(i));
+
+                }
+                if (answer.equals(8));
+                    System.out.println("Thank YOu for using MLM!");
+
+
+
+
+            }
+
+
+}}}
